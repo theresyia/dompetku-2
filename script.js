@@ -15,8 +15,8 @@
 // (pakai "Project URL" dan kunci "anon public" / "publishable")
 // =====================================
 
-const SUPABASE_URL = "https://GANTI-DENGAN-PROJECT-ID.supabase.co";
-const SUPABASE_ANON_KEY = "GANTI-DENGAN-ANON-PUBLIC-KEY";
+const SUPABASE_URL = "https://rqjkcktduytjgadekyhk.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_z5ULjfQIGa_hrEI4fZ8hJQ_u2KPEmyL";
 
 // Dibaca sebelum Supabase memproses URL (link reset password membawa token di #hash)
 const IS_RECOVERY_LINK = /type=recovery/.test(window.location.hash);
@@ -41,6 +41,7 @@ const sb = SB_READY
 function friendlyError(err) {
     const m = (err && err.message) || String(err);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Tidak dapat terhubung ke server. Periksa koneksi internet.";
+    if (/rate limit/i.test(m)) return "Terlalu banyak email yang dikirim dalam waktu singkat. Tunggu sekitar satu jam, atau minta admin mematikan konfirmasi email di Supabase.";
     if (/row-level security|permission denied/i.test(m)) return "Kamu tidak memiliki izin untuk tindakan ini.";
     return m;
 }
