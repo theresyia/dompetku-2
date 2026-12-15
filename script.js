@@ -416,6 +416,7 @@ async function handleLogout() {
     cache.categories = [];
     cache.transactions = [];
     data = { transactions: [], categories: [], name: "" };
+    document.body.classList.remove("theme-admin");
     $("appPage").hidden = true;
     $("authPage").hidden = false;
     $("authForm").reset();
@@ -530,6 +531,8 @@ function rolePages() {
 }
 
 function openApp() {
+    // Tema warna: admin = biru tua, pengguna = hijau (bawaan)
+    document.body.classList.toggle("theme-admin", currentUser.role === "admin");
     $("authPage").hidden = true;
     $("appPage").hidden = false;
     updateTopbarUser();
@@ -2141,6 +2144,7 @@ if (!sb) {
         if (event === "PASSWORD_RECOVERY") {
             recoveryMode = true;
             currentUser = null;
+            document.body.classList.remove("theme-admin");
             $("appPage").hidden = true;
             $("authPage").hidden = false;
             openForgotModal("update");
